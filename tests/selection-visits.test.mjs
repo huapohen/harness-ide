@@ -14,3 +14,9 @@ test('replaced image previews are forgotten, while existing file and terminal ta
  h.visit(terminal);h.visit(file);h.visit(a);h.replaced(a);h.visit(b);h.forget(b);
  assert.equal(h.last().tab,file);h.forget(file);assert.equal(h.last().tab,terminal);h.forget(terminal);assert.equal(h.last(),undefined);
 });
+
+test('replaced PDF previews are forgotten without losing existing tabs',()=>{
+ const h=tabVisits(),terminal={},a={path:'a.pdf'},b={path:'b.PDF'};
+ h.visit(terminal);h.visit(a);h.replaced(a);h.visit(b);h.replaced(b);
+ assert.equal(h.last().tab,terminal);h.forget(terminal);assert.equal(h.last(),undefined);
+});
