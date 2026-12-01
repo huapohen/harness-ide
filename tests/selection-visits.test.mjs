@@ -8,3 +8,9 @@ test('selection totals disjoint ranges including emoji and newline, excluding ga
 test('closing follows visits across file and terminal, including replaced previews',()=>{
  const h=tabVisits(),t={},a={path:'A'},b={path:'B'};h.visit(t);h.visit(a);h.replaced(a);h.visit(b);h.visit(t);h.visit(b);h.forget(b);assert.equal(h.last().tab,t);h.forget(t);assert.equal(h.takeFile().path,'A');assert.equal(h.last(),undefined);
 });
+
+test('replaced image previews are forgotten, while existing file and terminal tabs remain',()=>{
+ const h=tabVisits(),terminal={},file={path:'notes.md'},a={path:'a.png',imageEditor:{}},b={path:'b.jpg',imageEditor:{}};
+ h.visit(terminal);h.visit(file);h.visit(a);h.replaced(a);h.visit(b);h.forget(b);
+ assert.equal(h.last().tab,file);h.forget(file);assert.equal(h.last().tab,terminal);h.forget(terminal);assert.equal(h.last(),undefined);
+});
